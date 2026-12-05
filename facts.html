@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="Explore little facts about the Catch the Bus route network.">
+  <title>Trip Facts — Catch the Bus</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172820;
+      --muted: #65756a;
+      --paper: #f5f4ed;
+      --card: #fffefa;
+      --green: #245c43;
+      --green-dark: #194733;
+      --mint: #e4eee4;
+      --line: #e5e8df;
+      --orange: #e88c4a;
+      --shadow: 0 18px 55px rgb(34 54 41 / 8%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 86% 9%, rgb(220 232 210 / 70%), transparent 29rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select { font: inherit; }
+    .page { width: min(1040px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 38px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 66px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 780;
+      letter-spacing: -.035em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+    }
+
+    .top-links { display: flex; align-items: center; gap: 8px; }
+
+    .nav-link {
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-link:hover, .nav-link[aria-current="page"] {
+      border-color: var(--line);
+      background: rgb(255 254 250 / 78%);
+      color: var(--green);
+    }
+
+    .intro { max-width: 700px; margin: 0 auto 34px; text-align: center; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(40px, 7vw, 66px);
+      font-weight: 760;
+      letter-spacing: -.075em;
+      line-height: 1;
+    }
+
+    h1 span { color: var(--green); }
+
+    .intro p {
+      max-width: 490px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      margin: 38px 0 28px;
+    }
+
+    .impact-card {
+      min-height: 150px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--card);
+      box-shadow: 0 8px 26px rgb(34 54 41 / 4%);
+    }
+
+    .impact-card:last-child { grid-column: 1 / -1; min-height: 120px; }
+
+    .impact-topic {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .impact-topic span {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--mint);
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+
+    .impact-card p { margin: 0; color: #34443a; font-size: 14px; font-weight: 570; line-height: 1.6; }
+    .impact-card strong { color: var(--green); font-weight: 780; }
+
+    .source-note {
+      margin: -13px 0 28px;
+      color: #879188;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .shuffle:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #91b69a; outline-offset: 3px; }
+
+    .explorer {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .explorer-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 27px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .explorer-heading h2 { margin: 0 0 5px; font-size: 18px; letter-spacing: -.04em; }
+    .explorer-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .station-control { min-width: 175px; }
+    .station-control label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 10px; font-weight: 700; }
+
+    select {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .station-detail { padding: 22px 27px 26px; }
+    .station-title { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
+    .station-title h3 { margin: 0; font-size: 15px; letter-spacing: -.025em; }
+
+    .station-badge {
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 720;
+    }
+
+    .route-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+
+    .route-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid #edf0e9;
+      border-radius: 11px;
+      background: #fff;
+      font-size: 12px;
+    }
+
+    .route-item span { color: #48594d; }
+
+    .route-number {
+      flex: 0 0 auto;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: #f1f5ee;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 760;
+    }
+
+    .pace-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-top: 19px;
+      padding: 15px 17px;
+      border: 1px solid #f1e4d4;
+      border-radius: 13px;
+      background: #fff9f1;
+      color: #66513d;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .pace-note strong { color: #493927; }
+    .footer { margin-top: 24px; color: #8a958c; font-size: 11px; text-align: center; }
+
+    @media (max-width: 700px) {
+      .page { width: min(560px, calc(100% - 32px)); padding-top: 18px; }
+      .topbar { margin-bottom: 47px; }
+      .explorer-heading { align-items: flex-start; flex-direction: column; padding: 22px; }
+      .station-control { width: 100%; }
+      .station-detail { padding: 20px 22px 23px; }
+    }
+
+    @media (max-width: 460px) {
+      .page { width: calc(100% - 24px); }
+      .route-list { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .impact-card:last-child { grid-column: auto; }
+      .explorer-heading { gap: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Catch the Bus home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 17.5V6.8C5 5.25 6.25 4 7.8 4h8.4C17.75 4 19 5.25 19 6.8v10.7M5 14h14M8 18v2m8-2v2M5 8h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="8" cy="16.5" r="1" fill="currentColor"/><circle cx="16" cy="16.5" r="1" fill="currentColor"/>
+          </svg>
+        </span>
+        Catch the Bus
+      </a>
+      <nav class="top-links" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Planner</a>
+        <a class="nav-link" href="facts.html" aria-current="page">Trip facts</a>
+      </nav>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v2m0 14v2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42M3 12h2m14 0h2M5.64 18.36l1.42-1.42m9.88-9.88 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+        Why transit matters
+      </div>
+      <h1 id="page-title">A better way <span>to get there.</span></h1>
+      <p>Public transit can shape how we plan our time, spend our money, and share the road. Here are a few reasons it matters.</p>
+    </section>
+
+    <section class="impact-grid" aria-label="Public transit facts">
+      <article class="impact-card">
+        <div class="impact-topic"><span aria-hidden="true">01</span>Time &amp; planning</div>
+        <p>One of the biggest reasons people don’t use public transit is <strong>time management and schedule friction.</strong></p>
+      </article>
+      <article class="impact-card">
+        <div class="impact-topic"><span aria-hidden="true">02</span>Household savings</div>
+        <p>Households can save up to <strong>$10,000 on gas</strong> by taking public transit.</p>
+      </article>
+      <article class="impact-card">
+        <div class="impact-topic"><span aria-hidden="true">03</span>Cleaner air</div>
+        <p>Buses can take up to <strong>46 cars off the road</strong>, helping minimize greenhouse gas emissions.</p>
+      </article>
+      <article class="impact-card">
+        <div class="impact-topic"><span aria-hidden="true">04</span>Nearby access</div>
+        <p>Almost <strong>82% of the population</strong> lives within 1 km of a transit station.</p>
+      </article>
+      <article class="impact-card">
+        <div class="impact-topic"><span aria-hidden="true">05</span>Safer streets</div>
+        <p>Buses can make roads dramatically safer—even for people who <strong>don’t ride them.</strong></p>
+      </article>
+    </section>
+    <p class="source-note">Figures supplied for this demo. Add sources and context (such as location, timeframe, and methodology) before publishing.</p>
+
+    <section class="explorer" aria-labelledby="explorer-title">
+      <div class="explorer-heading">
+        <div>
+          <h2 id="explorer-title">Take a closer look</h2>
+          <p>See which bus numbers pair with the streets at each station.</p>
+        </div>
+        <div class="station-control">
+          <label for="station-picker">Explore a station</label>
+          <select id="station-picker"></select>
+        </div>
+      </div>
+      <div class="station-detail" id="station-detail" aria-live="polite"></div>
+    </section>
+
+    <div class="pace-note">
+      <span aria-hidden="true">✳</span>
+      <div><strong>Friendly reminder:</strong> these are fictional routes for a demo. The pace suggestions on the planner are estimates, not a reason to run unsafely.</div>
+    </div>
+
+    <footer class="footer">Made for curious passengers. <a href="index.html" style="color: var(--green); font-weight: 700;">Back to the planner</a></footer>
+  </main>
+
+  <script>
+    const stations = {
+      Oakhaven: {
+        streets: ["Alderwick", "Tallowgate", "Copperwell", "Bramblegate", "Cinderfell"],
+        buses: [17, 312, 59, 86, 204]
+      },
+      Brimstone: {
+        streets: ["Veloce", "Solstic", "Kacter", "Wobblebrook", "Vespera"],
+        buses: [13, 19, 57, 451, 104]
+      },
+      Eldermere: {
+        streets: ["Bumbleway", "Clearpath", "Thistlemane", "Puddleford", "Voidspen"],
+        buses: [123, 214, 672, 92, 56]
+      },
+      Veridia: {
+        streets: ["Briarwood", "Tumbleweed", "Quilford", "Wingspern", "Golenti"],
+        buses: [78, 12, 53, 922, 72]
+      }
+    };
+
+    const stationEntries = Object.entries(stations);
+    const stationPicker = document.querySelector("#station-picker");
+    for (const [name] of stationEntries) {
+      stationPicker.add(new Option(name, name));
+    }
+
+    function renderStation(name) {
+      const station = stations[name];
+      const detail = document.querySelector("#station-detail");
+      const heading = document.createElement("div");
+      heading.className = "station-title";
+      const title = document.createElement("h3");
+      title.textContent = name;
+      const badge = document.createElement("span");
+      badge.className = "station-badge";
+      badge.textContent = `${station.buses.length} bus routes`;
+      heading.append(title, badge);
+
+      const routeList = document.createElement("div");
+      routeList.className = "route-list";
+      for (const [index, street] of station.streets.entries()) {
+        const row = document.createElement("div");
+        row.className = "route-item";
+        const streetName = document.createElement("span");
+        streetName.textContent = street;
+        const busNumber = document.createElement("strong");
+        busNumber.className = "route-number";
+        busNumber.textContent = `Bus ${station.buses[index]}`;
+        row.append(streetName, busNumber);
+        routeList.append(row);
+      }
+
+      detail.replaceChildren(heading, routeList);
+    }
+
+    stationPicker.addEventListener("change", () => renderStation(stationPicker.value));
+    renderStation(stationPicker.value || stationEntries[0][0]);
+  </script>
+</body>
+</html>
