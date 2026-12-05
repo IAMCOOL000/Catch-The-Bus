@@ -125,15 +125,25 @@
     }
 
     .impact-card {
+      display: block;
+      width: 100%;
       min-height: 150px;
       padding: 22px;
       border: 1px solid var(--line);
       border-radius: 17px;
       background: var(--card);
       box-shadow: 0 8px 26px rgb(34 54 41 / 4%);
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
     }
 
     .impact-card:last-child { grid-column: 1 / -1; min-height: 120px; }
+    .impact-card:hover { transform: translateY(-2px); border-color: #b7c9b9; box-shadow: var(--shadow); }
+    .impact-card[aria-expanded="true"] { border-color: #91b69a; box-shadow: 0 0 0 3px rgb(145 182 154 / 18%); }
+    .impact-card:focus-visible { outline: 3px solid #91b69a; outline-offset: 3px; }
 
     .impact-topic {
       display: inline-flex;
@@ -160,6 +170,101 @@
 
     .impact-card p { margin: 0; color: #34443a; font-size: 14px; font-weight: 570; line-height: 1.6; }
     .impact-card strong { color: var(--green); font-weight: 780; }
+
+    .fact-play-prompt {
+      display: inline-flex;
+      margin-top: 15px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .fact-game {
+      margin: 0 0 28px;
+      padding: 24px;
+      border: 1px solid #cbd9ca;
+      border-radius: 19px;
+      background: linear-gradient(135deg, #f3f8f0, #fffefa 75%);
+      box-shadow: var(--shadow);
+    }
+
+    .fact-game[hidden] { display: none; }
+    .fact-game-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+    .fact-game-kicker { margin: 0 0 7px; color: var(--green); font-size: 10px; font-weight: 780; letter-spacing: .12em; text-transform: uppercase; }
+    .fact-game h2 { margin: 0; font-size: 20px; letter-spacing: -.04em; }
+    .fact-game-question { max-width: 650px; margin: 9px 0 0; color: #48594d; font-size: 14px; line-height: 1.6; }
+
+    .fact-score {
+      flex: 0 0 auto;
+      min-width: 84px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .fact-score span { display: block; color: var(--muted); font-size: 9px; font-weight: 700; text-transform: uppercase; }
+    .fact-score strong { display: block; margin-top: 3px; color: var(--green); font-size: 17px; }
+    .fact-progress-label { margin: 19px 0 7px; color: var(--muted); font-size: 10px; font-weight: 700; }
+
+    .fact-progress {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #e6ece2;
+    }
+
+    .fact-progress-fill {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+      transition: width .2s ease;
+    }
+
+    .fact-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 18px; }
+
+    .fact-answer {
+      min-height: 48px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease;
+    }
+
+    .fact-answer:hover:not(:disabled) { border-color: #9db8a0; background: #f7faf5; }
+    .fact-answer:focus-visible, .game-button:focus-visible { outline: 3px solid #91b69a; outline-offset: 2px; }
+    .fact-answer:disabled { cursor: default; }
+    .fact-answer.is-correct { border-color: #7bad83; background: #edf7ed; color: #194733; }
+    .fact-answer.is-wrong { border-color: #d7a29a; background: #fff2ef; color: #783d35; }
+
+    .fact-game-feedback { min-height: 1.5em; margin: 15px 0 0; color: #48594d; font-size: 12px; line-height: 1.6; }
+    .fact-game-feedback.is-correct { color: #245c43; }
+    .fact-game-feedback.is-wrong { color: #8a443b; }
+    .fact-game-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+    .game-button {
+      min-height: 42px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--green);
+      color: white;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .game-button:hover { background: var(--green-dark); }
+    .game-button[hidden] { display: none; }
 
     .source-note {
       margin: -13px 0 28px;
@@ -266,6 +371,9 @@
       .explorer-heading { align-items: flex-start; flex-direction: column; padding: 22px; }
       .station-control { width: 100%; }
       .station-detail { padding: 20px 22px 23px; }
+      .fact-game { padding: 20px; }
+      .fact-game-heading { flex-direction: column; }
+      .fact-score { align-self: flex-start; }
     }
 
     @media (max-width: 460px) {
@@ -274,6 +382,7 @@
       .impact-grid { grid-template-columns: 1fr; }
       .impact-card:last-child { grid-column: auto; }
       .explorer-heading { gap: 16px; }
+      .fact-answers { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -308,31 +417,60 @@
         Why transit matters
       </div>
       <h1 id="page-title">A better way <span>to get there.</span></h1>
-      <p>Public transit can shape how we plan our time, spend our money, and share the road. Here are a few reasons it matters.</p>
+      <p>Public transit can shape how we plan our time, spend our money, and share the road. Tap any fact card to play a quick challenge and see how many you can get right.</p>
     </section>
 
     <section class="impact-grid" aria-label="Public transit facts">
-      <article class="impact-card">
+      <button class="impact-card" type="button" data-fact-index="0" aria-expanded="false" aria-controls="fact-game">
         <div class="impact-topic"><span aria-hidden="true">01</span>Time &amp; planning</div>
         <p>One of the biggest reasons people don’t use public transit is <strong>time management and schedule friction.</strong></p>
-      </article>
-      <article class="impact-card">
+        <span class="fact-play-prompt">Tap to play this fact</span>
+      </button>
+      <button class="impact-card" type="button" data-fact-index="1" aria-expanded="false" aria-controls="fact-game">
         <div class="impact-topic"><span aria-hidden="true">02</span>Household savings</div>
         <p>Households can save up to <strong>$10,000 on gas</strong> by taking public transit.</p>
-      </article>
-      <article class="impact-card">
+        <span class="fact-play-prompt">Tap to play this fact</span>
+      </button>
+      <button class="impact-card" type="button" data-fact-index="2" aria-expanded="false" aria-controls="fact-game">
         <div class="impact-topic"><span aria-hidden="true">03</span>Cleaner air</div>
         <p>Buses can take up to <strong>46 cars off the road</strong>, helping minimize greenhouse gas emissions.</p>
-      </article>
-      <article class="impact-card">
+        <span class="fact-play-prompt">Tap to play this fact</span>
+      </button>
+      <button class="impact-card" type="button" data-fact-index="3" aria-expanded="false" aria-controls="fact-game">
         <div class="impact-topic"><span aria-hidden="true">04</span>Nearby access</div>
         <p>Almost <strong>82% of the population</strong> lives within 1 km of a transit station.</p>
-      </article>
-      <article class="impact-card">
+        <span class="fact-play-prompt">Tap to play this fact</span>
+      </button>
+      <button class="impact-card" type="button" data-fact-index="4" aria-expanded="false" aria-controls="fact-game">
         <div class="impact-topic"><span aria-hidden="true">05</span>Safer streets</div>
         <p>Buses can make roads dramatically safer—even for people who <strong>don’t ride them.</strong></p>
-      </article>
+        <span class="fact-play-prompt">Tap to play this fact</span>
+      </button>
     </section>
+
+    <section class="fact-game" id="fact-game" aria-labelledby="fact-game-title" hidden>
+      <div class="fact-game-heading">
+        <div>
+          <p class="fact-game-kicker">Quick challenge</p>
+          <h2 id="fact-game-title">Choose an answer</h2>
+          <p class="fact-game-question" id="fact-game-question"></p>
+        </div>
+        <div class="fact-score" aria-label="Your score">
+          <span>Score</span>
+          <strong id="fact-score">0 / 5</strong>
+        </div>
+      </div>
+      <p class="fact-progress-label" id="fact-progress-label">0 of 5 challenges completed</p>
+      <div class="fact-progress" id="fact-progress" role="progressbar" aria-label="Fact challenges completed" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+        <span class="fact-progress-fill" id="fact-progress-fill"></span>
+      </div>
+      <div class="fact-answers" id="fact-answers" role="group" aria-labelledby="fact-game-question"></div>
+      <p class="fact-game-feedback" id="fact-game-feedback" aria-live="polite" aria-atomic="true"></p>
+      <div class="fact-game-actions">
+        <button class="game-button" id="fact-game-next" type="button" hidden>Next challenge</button>
+      </div>
+    </section>
+
     <p class="source-note">Figures supplied for this demo. Add sources and context (such as location, timeframe, and methodology) before publishing.</p>
 
     <section class="explorer" aria-labelledby="explorer-title">
@@ -358,6 +496,166 @@
   </main>
 
   <script>
+    const factChallenges = [
+      {
+        topic: "Time & planning",
+        question: "What does this demo identify as one of the biggest reasons people don’t use public transit?",
+        answers: ["Time management and schedule friction", "Too many bus colors", "Not enough seats at every stop"],
+        correctIndex: 0,
+        explanation: "Planning around schedules can be a barrier. This page lists time management and schedule friction as a major reason."
+      },
+      {
+        topic: "Household savings",
+        question: "According to the figure on this page, how much could a household save on gas?",
+        answers: ["Up to $1,000", "Up to $10,000", "Up to $46,000"],
+        correctIndex: 1,
+        explanation: "The demo figure says households can save up to $10,000 on gas. Treat it as an illustrative figure until a source and context are added."
+      },
+      {
+        topic: "Cleaner air",
+        question: "According to this demo, up to how many cars can buses take off the road?",
+        answers: ["16 cars", "46 cars", "82 cars"],
+        correctIndex: 1,
+        explanation: "The demo says buses can take up to 46 cars off the road, which can help reduce traffic-related emissions."
+      },
+      {
+        topic: "Nearby access",
+        question: "Almost what percentage of the population lives within 1 km of a transit station, according to this demo?",
+        answers: ["46%", "72%", "82%"],
+        correctIndex: 2,
+        explanation: "The page gives an approximate figure of 82%. The source note reminds readers that this needs a location and a source."
+      },
+      {
+        topic: "Safer streets",
+        question: "Who can benefit when public transit helps make streets safer?",
+        answers: ["Only people riding the bus", "People who ride and people who don’t", "Only people driving cars"],
+        correctIndex: 1,
+        explanation: "The fact on this page says safer streets can benefit people even when they don’t ride the bus."
+      }
+    ];
+
+    const factCards = [...document.querySelectorAll(".impact-card")];
+    const factGameTitle = document.querySelector("#fact-game-title");
+    const factGameQuestion = document.querySelector("#fact-game-question");
+    const factScore = document.querySelector("#fact-score");
+    const factProgressLabel = document.querySelector("#fact-progress-label");
+    const factProgress = document.querySelector("#fact-progress");
+    const factProgressFill = document.querySelector("#fact-progress-fill");
+    const factAnswers = document.querySelector("#fact-answers");
+    const factFeedback = document.querySelector("#fact-game-feedback");
+    const factNextButton = document.querySelector("#fact-game-next");
+    const completedFacts = new Set();
+    const scoredFacts = new Set();
+    let activeFactIndex = 0;
+    let gameScore = 0;
+
+    function updateFactProgress() {
+      const completedCount = completedFacts.size;
+      factScore.textContent = `${gameScore} / ${factChallenges.length}`;
+      factProgressLabel.textContent = `${completedCount} of ${factChallenges.length} challenges completed`;
+      factProgress.setAttribute("aria-valuenow", String(completedCount));
+      factProgressFill.style.width = `${(completedCount / factChallenges.length) * 100}%`;
+    }
+
+    function selectFactChallenge(index) {
+      const challenge = factChallenges[index];
+      if (!challenge) return;
+
+      activeFactIndex = index;
+      document.querySelector("#fact-game").hidden = false;
+      factCards.forEach((card, cardIndex) => {
+        card.setAttribute("aria-expanded", String(cardIndex === index));
+      });
+
+      factGameTitle.textContent = `${String(index + 1).padStart(2, "0")} · ${challenge.topic}`;
+      factGameQuestion.textContent = challenge.question;
+      factAnswers.replaceChildren();
+      factAnswers.hidden = false;
+      factFeedback.textContent = "";
+      factFeedback.className = "fact-game-feedback";
+      factNextButton.hidden = true;
+
+      challenge.answers.forEach((answer, answerIndex) => {
+        const answerButton = document.createElement("button");
+        answerButton.className = "fact-answer";
+        answerButton.type = "button";
+        answerButton.textContent = `${String.fromCharCode(65 + answerIndex)}. ${answer}`;
+        answerButton.addEventListener("click", () => answerFactChallenge(answerIndex));
+        factAnswers.append(answerButton);
+      });
+    }
+
+    function answerFactChallenge(selectedIndex) {
+      const challenge = factChallenges[activeFactIndex];
+      const wasCompleted = completedFacts.has(activeFactIndex);
+      const wasScored = scoredFacts.has(activeFactIndex);
+      const isCorrect = selectedIndex === challenge.correctIndex;
+
+      completedFacts.add(activeFactIndex);
+      if (isCorrect && !wasScored) {
+        scoredFacts.add(activeFactIndex);
+        gameScore += 1;
+      }
+
+      for (const [index, button] of [...factAnswers.children].entries()) {
+        button.disabled = true;
+        if (index === challenge.correctIndex) button.classList.add("is-correct");
+        if (index === selectedIndex && !isCorrect) button.classList.add("is-wrong");
+      }
+
+      factFeedback.className = `fact-game-feedback ${isCorrect ? "is-correct" : "is-wrong"}`;
+      factFeedback.textContent = isCorrect
+        ? `Correct! ${challenge.explanation}`
+        : `Not quite. The answer is “${challenge.answers[challenge.correctIndex]}.” ${challenge.explanation}`;
+
+      if (wasCompleted) {
+        if (isCorrect && wasScored) {
+          factFeedback.textContent += " You already earned this point, so your score stays the same.";
+        } else if (isCorrect) {
+          factFeedback.textContent += " You got it this time and earned the point.";
+        } else if (wasScored) {
+          factFeedback.textContent += " Your earlier point for this challenge still counts.";
+        } else {
+          factFeedback.textContent += " Tap this fact card again to retry and earn the point.";
+        }
+      }
+
+      updateFactProgress();
+      const allComplete = completedFacts.size === factChallenges.length;
+      if (allComplete) {
+        factGameTitle.textContent = "All aboard! You finished.";
+        factGameQuestion.textContent = gameScore === factChallenges.length
+          ? `Perfect score: ${gameScore} out of ${factChallenges.length}! Tap Play again if you want another round.`
+          : `Your score: ${gameScore} out of ${factChallenges.length}. Tap a fact card you missed to retry it, or Play again for a new round.`;
+        factNextButton.textContent = "Play again";
+      } else {
+        factNextButton.textContent = "Next challenge";
+      }
+      factNextButton.hidden = false;
+    }
+
+    factCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        selectFactChallenge(Number(card.dataset.factIndex));
+      });
+    });
+
+    factNextButton.addEventListener("click", () => {
+      if (completedFacts.size === factChallenges.length) {
+        completedFacts.clear();
+        scoredFacts.clear();
+        gameScore = 0;
+        updateFactProgress();
+        selectFactChallenge(0);
+        return;
+      }
+
+      const nextIndex = factChallenges.findIndex((_, index) => !completedFacts.has(index));
+      if (nextIndex !== -1) selectFactChallenge(nextIndex);
+    });
+
+    updateFactProgress();
+
     const stations = {
       Oakhaven: {
         streets: ["Alderwick", "Tallowgate", "Copperwell", "Bramblegate", "Cinderfell"],
